@@ -3,9 +3,6 @@ name: mikanani-subscriber
 description: >
   蜜柑计划 (Mikan Project) CLI 自动订阅工具。按字幕组优先级自动订阅番剧，
   支持繁中/繁简内封字幕筛选，配合 AutoBangumi 实现全自动追番。
-version: 1.0.0
-author: foxlesbiao
-license: MIT
 triggers:
   - "蜜柑订阅"
   - "mikan subscribe"
@@ -27,11 +24,11 @@ triggers:
 pip install requests
 ```
 
-配置文件：`~/.config/mikan-subscriber/config.json`（首次 login 自动生成）
+首次使用需登录（见下方），配置文件自动生成在 `~/.config/mikan-subscriber/config.json`。
 
 ## CLI 工具
 
-脚本路径：`mikan_subscriber.py`（仓库根目录）
+脚本：`mikan_subscriber.py`（仓库根目录，与本 SKILL.md 同级）
 
 ### 登录
 
@@ -108,7 +105,7 @@ python3 mikan_subscriber.py config --priority 桜都字幕 喵萌奶茶屋 LoliH
 |------|------|------|
 | 蜜柑计划镜像 | `https://mikanani.kas.pub` | 默认，社区镜像 |
 | 蜜柑计划主站 | `https://mikanani.me` | 官方主站 |
-| 蜜柑计划备用 | `https://mikanime.tv` | 国内备用 |
+| 蜜柑计划备用 | `https://mikanani.tv` | 国内备用 |
 
 ```bash
 python3 mikan_subscriber.py --base-url https://mikanani.me login -u <user> -p <pass>
@@ -188,6 +185,16 @@ GET /Home/Bangumi/{bangumiId}
 ```
 
 包含所有字幕组信息、订阅按钮、资源列表。
+
+## 安装为 Hermes Agent Skill
+
+```bash
+# 克隆到 Hermes skills 目录
+git clone https://github.com/foxlesbiao/mikanani-subscriber.git \
+  ~/.hermes/skills/media/mikanani-subscriber
+```
+
+Hermes Agent 会自动识别 `SKILL.md`，之后说"蜜柑订阅"或"订阅番剧"即可触发。
 
 ## Pitfalls
 
